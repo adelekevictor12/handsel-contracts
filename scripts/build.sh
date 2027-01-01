@@ -12,7 +12,9 @@ image="docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962
 repo="${GITHUB_REPOSITORY:-adelekevictor12/handsel-contracts}"
 toolchain="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
 
+# The image has a user of its own, which has to be able to write the result.
 mkdir -p dist
+chmod 777 dist
 docker run --rm -v "$PWD:/source" -e CARGO_TARGET_DIR=/tmp/target \
   -e RUSTUP_TOOLCHAIN="$toolchain-x86_64-unknown-linux-gnu" "$image" \
   contract build --locked --package=handsel --out-dir=dist \
