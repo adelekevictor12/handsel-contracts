@@ -32,3 +32,10 @@ lto = true
 [profile.release-with-logs]
 inherits = "release"
 debug-assertions = true
+
+# Tests hash tens of thousands of times. Optimising these two makes them quick.
+[profile.dev.package.sha2]
+opt-level = 3
+
+[profile.dev.package.soroban-env-host]
+opt-level = 2
