@@ -14,9 +14,15 @@ concurrency:
 
 jobs:
   test:
+    needs: wasm
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      # One test measures what the finished contract costs to run.
+      - uses: actions/download-artifact@v8
+        with:
+          name: wasm
+          path: target/wasm32v1-none/release
       # Installs the version pinned in rust-toolchain.toml.
       - run: rustup show active-toolchain || rustup toolchain install
       - uses: Swatinem/rust-cache@v2
