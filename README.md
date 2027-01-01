@@ -5,7 +5,7 @@
 <p align="center">
   <a href="https://github.com/adelekevictor12/handpenny-contracts/actions/workflows/ci.yml"><img src="https://github.com/adelekevictor12/handpenny-contracts/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
   <a href="https://github.com/adelekevictor12/handpenny-contracts/releases"><img src="https://img.shields.io/github/v/release/adelekevictor12/handpenny-contracts?color=1d2757" alt="release"></a>
-  <a href="https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y"><img src="https://img.shields.io/badge/Stellar-testnet-2f6fde" alt="Live on Stellar testnet"></a>
+  <a href="https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X"><img src="https://img.shields.io/badge/Stellar-testnet-2f6fde" alt="Live on Stellar testnet"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f7b5f" alt="MIT license"></a>
 </p>
 
@@ -92,9 +92,9 @@ There is no admin, no upgrade function, no pause and no fee to us.
 
 | | |
 |---|---|
-| Contract | [`CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y`](https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y) |
-| Wasm hash | `602efcb8eb4f79ca6051a3b1bbb63cb8a887a588b574fc08188caeb7e0f937aa` |
-| Deployment | [`12a29962…4d7c33`](https://stellar.expert/explorer/testnet/tx/12a29962481810ea38b267570903d90e02a832ba1a1312b93d0b6cdc1d4d7c33) |
+| Contract | [`CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X`](https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X) |
+| Wasm hash | `ba12818346e45a560ab853ec1e2820c48c4377fe5c3140c85b72b2000ff10275` |
+| Deployment | [`89497e71…47b781`](https://stellar.expert/explorer/testnet/tx/89497e718e19d9fd31228194ef778858b5ad18cdffe0d0591e96b2ff0e47b781) |
 
 The wasm was built on GitHub in a pinned container image. Every CI run rebuilds it and says whether the bytes match what is deployed, and each release carries a signed record of how it was made. [SECURITY.md](SECURITY.md) shows how to check both.
 
