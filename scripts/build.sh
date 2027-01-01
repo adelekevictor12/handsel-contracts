@@ -10,6 +10,8 @@ cd "$(dirname "$0")/.."
 # stellar-cli 30.1.0 with Rust 1.100.1, for linux/amd64.
 image="docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5"
 # Forks get the same bytes as we do, unless they name a repository of their own.
+# This is what ours was called when the contract on testnet was built, and GitHub
+# forwards it. It is part of the bytes, so change it only with the contract.
 repo="${SOURCE_REPO:-adelekevictor12/handpenny-contracts}"
 toolchain="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
 
