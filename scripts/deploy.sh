@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Build the contract, deploy it, and record where it went.
+# Build the contract, deploy it, record where it went and pay its rent.
 #
 #   scripts/deploy.sh [network] [identity]
 #
@@ -44,3 +44,4 @@ cat >"$record" <<JSON
 }
 JSON
 cat "$record"
+scripts/keep-alive.sh "$network" "$identity"
