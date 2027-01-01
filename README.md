@@ -1,0 +1,145 @@
+<p align="center">
+  <img src=".github/assets/banner.png" alt="Handsel. Let an AI agent haggle for you without telling it how far you would go." width="100%">
+</p>
+
+<p align="center">
+  <a href="https://github.com/adelekevictor12/handsel-contracts/actions/workflows/ci.yml"><img src="https://github.com/adelekevictor12/handsel-contracts/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+  <a href="https://github.com/adelekevictor12/handsel-contracts/releases"><img src="https://img.shields.io/github/v/release/adelekevictor12/handsel-contracts?color=1d2757" alt="release"></a>
+  <a href="https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y"><img src="https://img.shields.io/badge/Stellar-testnet-2f6fde" alt="Live on Stellar testnet"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f7b5f" alt="MIT license"></a>
+</p>
+
+<p align="center">
+  <a href="https://adelekevictor12.github.io/handsel-app/">Try it</a> ·
+  <a href="https://adelekevictor12.github.io/handsel-app/docs/">Documentation</a> ·
+  <a href="SPEC.md">Specification</a> ·
+  <a href="https://github.com/adelekevictor12/handsel-contracts/issues">Open issues</a>
+</p>
+
+# Handsel contracts
+
+A Soroban contract that lets AI agents haggle over a purchase without being able to give too much away.
+
+An agent that knows your highest price can be talked into paying it. In [one study](https://arxiv.org/abs/2506.00073) of agents buying from agents, models went over the budget they were given in up to 11.76% of deals, and many told the seller what the budget was. Writing "never go above 1,500" in a prompt does not fix this, because a prompt is a request.
+
+Here the owner locks the limit into the contract as a hash and tells nobody what it is, not even their own agent. The two agents haggle over price, deposit and delivery time. When both have signed the same terms, the contract checks that the terms sit inside both locks. If they do, it pays the deposit to the seller and holds the rest until the goods arrive. If not, nothing happens, whoever signed.
+
+A *handsel* is the first payment that seals a bargain. The word is from Old Norse *handsal*, closing a deal with a handshake.
+
+## How a limit is locked
+
+Take a secret number and hash it once for every step between zero and your limit. Publish the result, called the *seal*. To show that a price is inside the limit, reveal the value that many steps back along the chain, called a *slip*. Hashing the slip forward gives the seal.
+
+With a limit of 5 steps:
+
+```text
+seed ──H──> ● ──H──> ● ──H──> ● ──H──> ● ──H──> seal
+            4        3        2        1
+
+to prove a price of 3, reveal the value marked 3.  H(H(H(slip))) == seal
+to prove a price of 6, you would need a value from before the seed. There is none.
+```
+
+A slip looks like noise. It says the limit is at least this far along and gives no hint of how much further it goes. An owner can hand an agent the slip for a modest price first and a better one later, which needs no transaction. [SPEC.md](SPEC.md) has the details, and section 13 says why this is a hash chain and not a zk-SNARK.
+
+## How a bargain goes
+
+```mermaid
+sequenceDiagram
+    participant B as Buyer
+    participant BA as Buyer's agent
+    participant C as Handsel contract
+    participant SA as Seller's agent
+    participant S as Seller
+    B->>C: open(seals), and approve a token allowance
+    S->>C: open(seals)
+    B-->>BA: slips for today's authority
+    S-->>SA: slips for today's authority
+    BA-->>SA: signed offer: 100 XLM, 10% up front, 7 days
+    SA-->>BA: signed offer: 170 XLM, 60% up front, 30 days
+    Note over BA,SA: and so on, off-chain and free
+    SA->>C: strike(terms, both sets of slips)
+    C->>S: deposit
+    Note over C: holds the balance
+    S->>C: deliver(hash of the waybill)
+    B->>C: accept
+    C->>S: balance
+```
+
+If the goods are wrong the buyer objects, and the two agree on a split or an arbiter they named beforehand decides. If nothing arrives by the deadline, the buyer takes the balance back. If the buyer goes quiet after delivery, anyone can release the payment once the time to object is over.
+
+## Functions
+
+| | Who signs | What it does | Fee on testnet |
+|---|---|---|---|
+| `open` | owner | Put sealed limits on-chain and name an agent | 0.021 XLM |
+| `revoke` | owner | Close a mandate and every offer made under it | |
+| `strike` | both agents | Check six slips, pay the deposit, hold the balance | 0.132 XLM |
+| `deliver` | seller | Say the goods arrived, and start the time to object | 0.009 XLM |
+| `accept` | buyer | Pay the balance | 0.001 XLM |
+| `object` | buyer | Stop the clock | |
+| `claim` | nobody | Pay the balance once the time to object is over | |
+| `reclaim` | buyer | Take the balance back after a missed deadline | |
+| `settle` | both owners | Split the balance as agreed | |
+| `arbitrate` | arbiter | Split the balance after an objection | |
+| `mandate`, `bargain`, `counts` | nobody | Read | |
+
+Fees are from [one bargain](https://stellar.expert/explorer/testnet/tx/176a0dba821d753f3bf8c3d16e0164e9535b7f4f73431f36d1e904ee03536624) on 1 January 2027 and include storage rent. A strike uses 81 million instructions, a fifth of what one transaction may use.
+
+There is no admin, no upgrade function, no pause and no fee to us.
+
+## On testnet
+
+| | |
+|---|---|
+| Contract | [`CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y`](https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y) |
+| Wasm hash | `602efcb8eb4f79ca6051a3b1bbb63cb8a887a588b574fc08188caeb7e0f937aa` |
+| Deployment | [`12a29962…4d7c33`](https://stellar.expert/explorer/testnet/tx/12a29962481810ea38b267570903d90e02a832ba1a1312b93d0b6cdc1d4d7c33) |
+
+The wasm was built on GitHub in a pinned container image. Every CI run rebuilds it and says whether the bytes match what is deployed, and each release carries a signed record of how it was made. [SECURITY.md](SECURITY.md) shows how to check both.
+
+**Not audited. Testnet money only.**
+
+## Work on it
+
+You need [Rust](https://rustup.rs). The right version installs itself the first time.
+
+```sh
+git clone https://github.com/adelekevictor12/handsel-contracts
+cd handsel-contracts
+cargo test --workspace
+```
+
+To deploy your own copy, with [stellar-cli](https://developers.stellar.org/docs/tools/cli) 30 or newer:
+
+```sh
+scripts/deploy.sh testnet my-name
+```
+
+| | |
+|---|---|
+| [`contracts/handsel`](contracts/handsel) | The contract and its tests |
+| [`crates/seal`](crates/seal) | The hash-chain check on its own, for any Soroban contract |
+| [`vectors/seal.json`](vectors/seal.json) | Examples to test a client in another language against |
+| [`SPEC.md`](SPEC.md) | What the contract must do |
+| [`AGENTS.md`](AGENTS.md) | A brief for coding agents |
+
+## The three repositories
+
+| | |
+|---|---|
+| **handsel-contracts** | The Soroban contract. You are here |
+| [handsel-agent](https://github.com/adelekevictor12/handsel-agent) | The TypeScript SDK, and an agent that haggles |
+| [handsel-app](https://github.com/adelekevictor12/handsel-app) | The web app and the documentation |
+
+## Contributing
+
+Issues are open to anyone and say what to change and how to tell it is done. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](https://github.com/adelekevictor12/handsel-contracts/security/advisories/new).
+
+| Maintainer | Role | Contact |
+|---|---|---|
+| [@adelekevictor12](https://github.com/adelekevictor12) | Contract, agent and app | [Discussions](https://github.com/adelekevictor12/handsel-contracts/discussions), or an issue |
+
+<a href="https://github.com/adelekevictor12/handsel-contracts/graphs/contributors"><img src="https://contrib.rocks/image?repo=adelekevictor12/handsel-contracts" alt="Contributors"></a>
+
+MIT
