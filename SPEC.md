@@ -248,10 +248,18 @@ An owner can raise authority quietly but cannot lower it, because a slip cannot 
 
 - The contract cannot see goods. If a seller calls `deliver` falsely, the buyer must object before the window ends.
 - With no arbiter, an objection can only end by `accept` or `settle`. If the two never agree, the balance stays held.
-- A bargain can outlive the storage rent paid for it. Soroban archives the entry and restores it when it is next used, so no money is lost.
+- If a seller takes the deposit and never delivers, the buyer gets back the balance but not the deposit. The deposit percent is how much the buyer is willing to risk on this seller, which is why it is haggled over and sealed.
+- Rent can be paid at most 180 days ahead. An entry that runs out of rent is archived, not lost, and is restored by the next transaction that uses it. See section 11.
 - Prices have 10,000 steps. Pick a step that fits the order.
 
-## 11. Errors
+## 11. Storage rent
+
+Stellar charges rent for stored entries. Two rules keep it fair.
+
+1. **Users pay only for their own entries, and only for as long as they are needed.** `open` pays for a mandate until it expires. `strike`, `deliver` and `object` pay for a bargain until 30 days after the last possible deadline.
+2. **No user ever pays for the contract itself.** Extending the contract's own life costs about 60 XLM for 120 days on testnet, nearly all of it for the code. The contract never does this inside a user's call, because whoever called at the wrong moment would get the bill. Anyone can pay it with a plain Stellar operation, and `scripts/keep-alive.sh` does.
+
+## 12. Errors
 
 | Code | Name | Code | Name |
 |---|---|---|---|
@@ -273,6 +281,6 @@ An owner can raise authority quietly but cannot lower it, because a slip cannot 
 
 Codes are never renumbered. New errors are added at the end of their group.
 
-## 12. Why a hash chain and not a zk-SNARK
+## 13. Why a hash chain and not a zk-SNARK
 
 Groth16 would prove the same statement, and Stellar can verify it since Protocol 25. It would also need a trusted setup, a circuit compiler and a proving library in every agent. The statement here is only "this number is below that one", so a hash chain is enough. The whole check is about fifteen lines, any language with SHA-256 can produce a slip, and it does not rely on elliptic curves. The price is the 10,000-step range.
