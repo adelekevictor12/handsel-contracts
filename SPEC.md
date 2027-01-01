@@ -193,6 +193,8 @@ A mandate strikes once. If the deposit is 100%, nothing is held and the bargain 
 
 `mandate(id) -> Mandate`, `bargain(id) -> Bargain`, `counts() -> Counts`.
 
+The event payloads and topic order are listed in section 14.
+
 ## 6. Life of a bargain
 
 ```
@@ -286,3 +288,42 @@ Codes are never renumbered. New errors are added at the end of their group.
 ## 13. Why a hash chain and not a zk-SNARK
 
 Groth16 would prove the same statement, and Stellar can verify it since Protocol 25. It would also need a trusted setup, a circuit compiler and a proving library in every agent. The statement here is only "this number is below that one", so a hash chain is enough. The whole check is about fifteen lines, any language with SHA-256 can produce a slip, and it does not rely on elliptic curves. The price is the 10,000-step range.
+
+## 14. Event payloads
+
+Every contract event has an event-name symbol as its first topic. The remaining
+topics are the fields marked `#[topic]` in `contracts/handpenny/src/event.rs`,
+in declaration order. Fields not marked `#[topic]` are encoded in the data map.
+Addresses are Stellar `Address` values, integers use the widths shown below,
+and `BytesN<32>` values are 32-byte hashes encoded by the CLI as hexadecimal
+bytes.
+
+| Event | Topics after the event name | Data fields in order |
+|---|---|---|
+| `Opened` | `id: u32`, `owner: Address` | `side: Side`, `brief: BytesN<32>`, `expires_at: u64` |
+| `Revoked` | `id: u32` | none |
+| `Struck` | `id: u32`, `buyer: Address`, `seller: Address` | `terms: Terms`, `price: i128`, `deposit: i128`, `held: i128`, `due_at: u64` |
+| `Delivered` | `id: u32` | `evidence: BytesN<32>`, `object_before: u64` |
+| `Objected` | `id: u32` | `reason: BytesN<32>` |
+| `Closed` | `id: u32` | `to_seller: i128`, `to_buyer: i128` |
+
+For example, this is a real `Struck` event from the deployed testnet contract.
+It is the JSON shape printed by `stellar events` after decoding the event.
+
+```json
+{
+  "topics": [
+    "struck",
+    36,
+    "GCZG4OSNAT4OZXU5GJEUW57ASZ7T433ZZEG5PJVHSTYU35GR2LEW7MFN",
+    "GBR6W3DRLAZM5F6LCIWTB2E7H5A2DNM7SLKZ322WWSNO4JKFIBHIX6TE"
+  ],
+  "data": {
+    "terms": { "buy": 99, "sell": 98, "price": 1239, "deposit": 40, "days": 20 },
+    "price": 1239000000,
+    "deposit": 495600000,
+    "held": 743400000,
+    "due_at": 1800511033
+  }
+}
+```
