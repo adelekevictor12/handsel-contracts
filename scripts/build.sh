@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Build the contract inside a pinned container image, so that anyone gets the
+# same bytes. Writes dist/handsel.wasm. Needs Docker.
+#
+# The wasm records the image, the options and the repository it came from, as
+# SEP-58 and SEP-55 describe.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+# stellar-cli 30.1.0 with Rust 1.100.1, for linux/amd64.
+image="docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5"
+repo="${GITHUB_REPOSITORY:-adelekevictor12/handsel-contracts}"
+toolchain="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
+
+mkdir -p dist
+docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/source" \
+  -e HOME=/tmp -e RUSTUP_TOOLCHAIN="$toolchain-x86_64-unknown-linux-gnu" "$image" \
+  contract build --locked --package=handsel --out-dir=dist \
+  --meta source_repo="github:$repo" \
+  --meta bldimg="$image" \
+  --meta bldopt=--locked \
+  --meta bldopt=--package=handsel
+sha256sum dist/handsel.wasm
