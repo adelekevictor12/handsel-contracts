@@ -1,0 +1,42 @@
+# Runs when a version tag is pushed. Builds the contract, makes sure it is the
+# one on testnet, signs a record of how it was built, and publishes it.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  id-token: write
+  attestations: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: scripts/build.sh
+      - run: scripts/compare.sh testnet | tee -a "$GITHUB_STEP_SUMMARY" > notes.md
+      - name: Refuse to release anything but what is deployed
+        run: grep -q "They are the same." notes.md
+      - uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: dist/handsel.wasm
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            cat .github/release-notes.md
+            echo
+            cat notes.md
+            echo
+            echo "Check where it came from with:"
+            echo
+            echo '```sh'
+            echo "gh attestation verify handsel.wasm --repo $GITHUB_REPOSITORY"
+            echo '```'
+          } > body.md
+          gh release create "$GITHUB_REF_NAME" dist/handsel.wasm vectors/seal.json \
+            --title "$GITHUB_REF_NAME" --notes-file body.md
