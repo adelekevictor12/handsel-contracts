@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
-# Build the contract, deploy it, record where it went and pay its rent.
+# Deploy the contract, record where it went and pay its rent.
 #
-#   scripts/deploy.sh [network] [identity]
+#   scripts/deploy.sh [network] [identity] [wasm]
+#
+# For a deployment that others should trust, pass a wasm from scripts/build.sh or
+# from the "wasm" artifact of a CI run. Without one, this builds its own.
 #
 # The contract has no constructor, no admin and no upgrade, so there is nothing
 # to configure afterwards. Deploying twice gives two separate contracts.
@@ -13,7 +16,7 @@ cd "$(dirname "$0")/.."
 network="${1:-testnet}"
 identity="${2:-handsel-deployer}"
 stellar="${STELLAR:-stellar}"
-wasm="target/wasm32v1-none/release/handsel.wasm"
+wasm="${3:-}"
 record="deployments/$network.json"
 
 if ! "$stellar" keys address "$identity" >/dev/null 2>&1; then
@@ -22,7 +25,10 @@ if ! "$stellar" keys address "$identity" >/dev/null 2>&1; then
 fi
 deployer="$("$stellar" keys address "$identity" 2>/dev/null)"
 
-"$stellar" contract build >/dev/null 2>&1
+if [ -z "$wasm" ]; then
+  "$stellar" contract build --locked >/dev/null 2>&1
+  wasm="target/wasm32v1-none/release/handsel.wasm"
+fi
 hash="$(sha256sum "$wasm" | cut -d' ' -f1)"
 echo "deploying $hash as $deployer"
 
