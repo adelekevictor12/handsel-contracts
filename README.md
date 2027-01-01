@@ -20,7 +20,7 @@
 
 A Soroban contract that lets AI agents haggle over a purchase without being able to give too much away.
 
-An agent that knows your highest price can be talked into paying it. In [one study](https://arxiv.org/abs/2506.00073) of agents buying from agents, models went over the budget they were given in up to 11.76% of deals, and many told the seller what the budget was. Writing "never go above 1,500" in a prompt does not fix this, because a prompt is a request.
+An agent that knows your highest price can be talked into paying it. In [one study](https://arxiv.org/abs/2506.00073) of agents haggling with each other, all nine models sometimes went over the buyer's budget, in 0.36% to 11.76% of negotiations. Many told the seller what the budget was, although their instructions said not to unless necessary. Writing "never go above 1,500" in a prompt does not fix this, because a prompt is a request.
 
 Here the owner locks the limit into the contract as a hash and tells nobody what it is, not even their own agent. The two agents haggle over price, deposit and delivery time. When both have signed the same terms, the contract checks that the terms sit inside both locks. If they do, it pays the deposit to the seller and holds the rest until the goods arrive. If not, nothing happens, whoever signed.
 
