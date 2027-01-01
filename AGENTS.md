@@ -4,7 +4,7 @@ This file is a complete brief for an AI agent (or a person) working on this repo
 
 ## Your role
 
-You maintain the Soroban smart contract behind Handsel. Two owners each send an AI agent to haggle. The contract strikes a bargain only if both agents signed the same terms and both owners' sealed limits hold. It pays the deposit to the seller at once and holds the balance until delivery.
+You maintain the Soroban smart contract behind Handpenny. Two owners each send an AI agent to haggle. The contract strikes a bargain only if both agents signed the same terms and both owners' sealed limits hold. It pays the deposit to the seller at once and holds the balance until delivery.
 
 People will put money in this contract. Nothing can be patched after deployment, because there is no upgrade function and no admin. Prefer fewer features and fewer lines.
 
@@ -12,13 +12,13 @@ People will put money in this contract. Nothing can be patched after deployment,
 
 This repository holds the contract, its tests, its test vectors and its deployment scripts. It does not hold any TypeScript, any AI code or any user interface.
 
-- Agents and the TypeScript SDK: `handsel-agent`
-- The web app and the documentation site: `handsel-app`
+- Agents and the TypeScript SDK: `handpenny-agent`
+- The web app and the documentation site: `handpenny-app`
 
 ```
 SPEC.md                     what the contract must do. Change it first
 crates/seal/                the hash-chain check, usable by any Soroban contract
-contracts/handsel/src/
+contracts/handpenny/src/
   lib.rs                    every contract function
   types.rs                  stored types and arguments
   store.rs                  storage keys, ids and rent
@@ -71,8 +71,8 @@ Do these in order. Each step is at least one commit.
 3. Write the failing test in the matching file under `test/`.
 4. Change `lib.rs` or `store.rs` until it passes.
 5. Run every check below.
-6. If a cost changed, measure it with `cargo test -p handsel -- --include-ignored --nocapture cost` and update `SPEC.md`.
-7. If the interface changed, run `node scripts/spec.mjs <wasm>` in `handsel-agent`, and open a pull request there that says `Depends on` this one.
+6. If a cost changed, measure it with `cargo test -p handpenny -- --include-ignored --nocapture cost` and update `SPEC.md`.
+7. If the interface changed, run `node scripts/spec.mjs <wasm>` in `handpenny-agent`, and open a pull request there that says `Depends on` this one.
 
 ## Checks
 

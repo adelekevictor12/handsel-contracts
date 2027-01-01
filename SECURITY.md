@@ -4,7 +4,7 @@
 
 ## Reporting a problem
 
-Please do not open a public issue. Use [private reporting](https://github.com/adelekevictor12/handsel-contracts/security/advisories/new) on GitHub, which only the maintainers can read. Say what an attacker could do, and how to repeat it. A failing test is ideal.
+Please do not open a public issue. Use [private reporting](https://github.com/adelekevictor12/handpenny-contracts/security/advisories/new) on GitHub, which only the maintainers can read. Say what an attacker could do, and how to repeat it. A failing test is ideal.
 
 You will get an answer within three days. Once there is a fix, it is published with credit to you, unless you would rather not be named. There is no paid bounty.
 
@@ -26,14 +26,14 @@ Problems in the agents or the web app belong in their own repositories.
 - No admin, upgrade, pause or fee. Nobody can move held money outside the published rules.
 - The contract's balance of each token equals the money held for open bargains.
 
-Each of these has tests. `contracts/handsel/src/test/striking.rs` tries every limit one step too far, and `test/money.rs` checks that money is conserved over random sequences of calls.
+Each of these has tests. `contracts/handpenny/src/test/striking.rs` tries every limit one step too far, and `test/money.rs` checks that money is conserved over random sequences of calls.
 
 ## Checking what is deployed
 
 The wasm is built on GitHub in a pinned container image. Releases carry a signed record of the commit and workflow that made them:
 
 ```sh
-gh attestation verify handsel.wasm --repo adelekevictor12/handsel-contracts
+gh attestation verify handpenny.wasm --repo adelekevictor12/handpenny-contracts
 ```
 
 `scripts/build.sh` rebuilds the same bytes on your own machine, and `scripts/compare.sh` compares them with the address in `deployments/`.

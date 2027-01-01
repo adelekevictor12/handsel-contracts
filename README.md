@@ -1,22 +1,22 @@
 <p align="center">
-  <img src=".github/assets/banner.png" alt="Handsel. Let an AI agent haggle for you without telling it how far you would go." width="100%">
+  <img src=".github/assets/banner.png" alt="Handpenny. Let an AI agent haggle for you without telling it how far you would go." width="100%">
 </p>
 
 <p align="center">
-  <a href="https://github.com/adelekevictor12/handsel-contracts/actions/workflows/ci.yml"><img src="https://github.com/adelekevictor12/handsel-contracts/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
-  <a href="https://github.com/adelekevictor12/handsel-contracts/releases"><img src="https://img.shields.io/github/v/release/adelekevictor12/handsel-contracts?color=1d2757" alt="release"></a>
+  <a href="https://github.com/adelekevictor12/handpenny-contracts/actions/workflows/ci.yml"><img src="https://github.com/adelekevictor12/handpenny-contracts/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+  <a href="https://github.com/adelekevictor12/handpenny-contracts/releases"><img src="https://img.shields.io/github/v/release/adelekevictor12/handpenny-contracts?color=1d2757" alt="release"></a>
   <a href="https://stellar.expert/explorer/testnet/contract/CCSCUVQEPUNKKOGD7CQ4FZY7WLVAZZBL7CDADJMDEHTH4DPRPIQ2WG3Y"><img src="https://img.shields.io/badge/Stellar-testnet-2f6fde" alt="Live on Stellar testnet"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f7b5f" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://adelekevictor12.github.io/handsel-app/">Try it</a> ·
-  <a href="https://adelekevictor12.github.io/handsel-app/docs/">Documentation</a> ·
+  <a href="https://adelekevictor12.github.io/handpenny-app/">Try it</a> ·
+  <a href="https://adelekevictor12.github.io/handpenny-app/docs/">Documentation</a> ·
   <a href="SPEC.md">Specification</a> ·
-  <a href="https://github.com/adelekevictor12/handsel-contracts/issues">Open issues</a>
+  <a href="https://github.com/adelekevictor12/handpenny-contracts/issues">Open issues</a>
 </p>
 
-# Handsel contracts
+# Handpenny contracts
 
 A Soroban contract that lets AI agents haggle over a purchase without being able to give too much away.
 
@@ -24,7 +24,7 @@ An agent that knows your highest price can be talked into paying it. In [one stu
 
 Here the owner locks the limit into the contract as a hash and tells nobody what it is, not even their own agent. The two agents haggle over price, deposit and delivery time. When both have signed the same terms, the contract checks that the terms sit inside both locks. If they do, it pays the deposit to the seller and holds the rest until the goods arrive. If not, nothing happens, whoever signed.
 
-A *handsel* is the first payment that seals a bargain. The word is from Old Norse *handsal*, closing a deal with a handshake.
+The name is for the deposit. In Sweden, the money a buyer puts down when a deal is signed is still called *handpenning*, a hand penny.
 
 ## How a limit is locked
 
@@ -48,7 +48,7 @@ A slip looks like noise. It says the limit is at least this far along and gives 
 sequenceDiagram
     participant B as Buyer
     participant BA as Buyer's agent
-    participant C as Handsel contract
+    participant C as Handpenny contract
     participant SA as Seller's agent
     participant S as Seller
     B->>C: open(seals), and approve a token allowance
@@ -107,8 +107,8 @@ Stellar resets testnet a few times a year, which deletes every contract on it. `
 You need [Rust](https://rustup.rs). The right version installs itself the first time.
 
 ```sh
-git clone https://github.com/adelekevictor12/handsel-contracts
-cd handsel-contracts
+git clone https://github.com/adelekevictor12/handpenny-contracts
+cd handpenny-contracts
 cargo test --workspace
 ```
 
@@ -120,7 +120,7 @@ scripts/deploy.sh testnet my-name
 
 | | |
 |---|---|
-| [`contracts/handsel`](contracts/handsel) | The contract and its tests |
+| [`contracts/handpenny`](contracts/handpenny) | The contract and its tests |
 | [`crates/seal`](crates/seal) | The hash-chain check on its own, for any Soroban contract |
 | [`vectors/seal.json`](vectors/seal.json) | Examples to test a client in another language against |
 | [`SPEC.md`](SPEC.md) | What the contract must do |
@@ -130,18 +130,18 @@ scripts/deploy.sh testnet my-name
 
 | | |
 |---|---|
-| **handsel-contracts** | The Soroban contract. You are here |
-| [handsel-agent](https://github.com/adelekevictor12/handsel-agent) | The TypeScript SDK, and an agent that haggles |
-| [handsel-app](https://github.com/adelekevictor12/handsel-app) | The web app and the documentation |
+| **handpenny-contracts** | The Soroban contract. You are here |
+| [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent) | The TypeScript SDK, and an agent that haggles |
+| [handpenny-app](https://github.com/adelekevictor12/handpenny-app) | The web app and the documentation |
 
 ## Contributing
 
-Issues are open to anyone and say what to change and how to tell it is done. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](https://github.com/adelekevictor12/handsel-contracts/security/advisories/new).
+Issues are open to anyone and say what to change and how to tell it is done. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](https://github.com/adelekevictor12/handpenny-contracts/security/advisories/new).
 
 | Maintainer | Role | Contact |
 |---|---|---|
-| [@adelekevictor12](https://github.com/adelekevictor12) | Contract, agent and app | [Discussions](https://github.com/adelekevictor12/handsel-contracts/discussions), or an issue |
+| [@adelekevictor12](https://github.com/adelekevictor12) | Contract, agent and app | [Discussions](https://github.com/adelekevictor12/handpenny-contracts/discussions), or an issue |
 
-<a href="https://github.com/adelekevictor12/handsel-contracts/graphs/contributors"><img src="https://contrib.rocks/image?repo=adelekevictor12/handsel-contracts" alt="Contributors"></a>
+<a href="https://github.com/adelekevictor12/handpenny-contracts/graphs/contributors"><img src="https://contrib.rocks/image?repo=adelekevictor12/handpenny-contracts" alt="Contributors"></a>
 
 MIT

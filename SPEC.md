@@ -1,4 +1,4 @@
-# Handsel contract specification
+# Handpenny contract specification
 
 Version 0.1. This file is the source of truth. Change it first, in its own commit, then change the code.
 
@@ -12,7 +12,7 @@ Two people each send an AI agent to haggle over a purchase. Each person has a li
 2. **The limit stays secret.** Nobody can read it on-chain, before or after the bargain. The agent does not know it either.
 3. **An offer is firm.** A signed offer can be accepted by the other side without asking again, until it expires.
 
-When a bargain is struck the deposit goes straight to the seller. The old word for that payment is a *handsel*. The balance is held by the contract until the goods arrive.
+When a bargain is struck the deposit goes straight to the seller. In Sweden that payment is still called *handpenning*, a hand penny. The balance is held by the contract until the goods arrive.
 
 There is no admin, no upgrade function and no fee. Nobody, including the authors, can move held money outside the rules below.
 
