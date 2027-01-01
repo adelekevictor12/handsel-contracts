@@ -251,6 +251,8 @@ An owner can raise authority quietly but cannot lower it, because a slip cannot 
 - If a seller takes the deposit and never delivers, the buyer gets back the balance but not the deposit. The deposit percent is how much the buyer is willing to risk on this seller, which is why it is haggled over and sealed.
 - Rent can be paid at most 180 days ahead. An entry that runs out of rent is archived, not lost, and is restored by the next transaction that uses it. See section 11.
 - Prices have 10,000 steps. Pick a step that fits the order.
+- Ids are handed out in order, so two people who call `open` in the same ledger compete for the next one. A Soroban transaction may only touch storage it declared, so the one that gets a later id than it expected fails. Clients should declare the next few storage keys as well, which costs almost nothing. The TypeScript SDK declares eight.
+- Every `strike` updates the same counter, so strikes run one after another. At 81 million instructions each, about six fit in a ledger, or roughly 100,000 a day.
 
 ## 11. Storage rent
 
