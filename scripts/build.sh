@@ -13,8 +13,8 @@ repo="${GITHUB_REPOSITORY:-adelekevictor12/handsel-contracts}"
 toolchain="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
 
 mkdir -p dist
-docker run --rm --user "$(id -u):$(id -g)" -v "$PWD:/source" \
-  -e HOME=/tmp -e RUSTUP_TOOLCHAIN="$toolchain-x86_64-unknown-linux-gnu" "$image" \
+docker run --rm -v "$PWD:/source" -e CARGO_TARGET_DIR=/tmp/target \
+  -e RUSTUP_TOOLCHAIN="$toolchain-x86_64-unknown-linux-gnu" "$image" \
   contract build --locked --package=handsel --out-dir=dist \
   --meta source_repo="github:$repo" \
   --meta bldimg="$image" \
