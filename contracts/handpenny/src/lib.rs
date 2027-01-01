@@ -1,5 +1,5 @@
 #![no_std]
-//! Handsel: AI agents strike bargains inside limits their owners sealed.
+//! Handpenny: AI agents strike bargains inside limits their owners sealed.
 //!
 //! Each owner opens a mandate that seals the most (or least) their agent may
 //! agree to. `strike` closes a bargain only if both agents signed the same
@@ -24,7 +24,7 @@ pub use types::{
     Bargain, BargainState, Counts, Mandate, MandateState, Seals, Side, Slips, Table, Terms,
 };
 
-use handsel_seal::{holds, Bound};
+use handpenny_seal::{holds, Bound};
 
 /// Largest price, in price steps.
 pub const PRICE_STEPS: u32 = 10_000;
@@ -40,10 +40,10 @@ const MAX_INSPECT: u64 = 30 * DAY;
 const MAX_MANDATE_LIFE: u64 = 90 * DAY;
 
 #[contract]
-pub struct Handsel;
+pub struct Handpenny;
 
 #[contractimpl]
-impl Handsel {
+impl Handpenny {
     // ---- before the handshake ----
 
     /// Record an owner's permission for `agent` to strike one bargain.

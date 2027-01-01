@@ -17,7 +17,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 network="${1:-testnet}"
-identity="${2:-handsel-deployer}"
+identity="${2:-handpenny-deployer}"
 stellar="${STELLAR:-stellar}"
 wasm="${3:-}"
 record="deployments/$network.json"
@@ -31,7 +31,7 @@ deployer="$("$stellar" keys address "$identity" 2>/dev/null)"
 
 if [ -z "$wasm" ]; then
   "$stellar" contract build --locked >/dev/null 2>&1
-  wasm="target/wasm32v1-none/release/handsel.wasm"
+  wasm="target/wasm32v1-none/release/handpenny.wasm"
 fi
 hash="$(sha256sum "$wasm" | cut -d' ' -f1)"
 

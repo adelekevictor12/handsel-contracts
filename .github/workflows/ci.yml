@@ -41,5 +41,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: wasm
-          path: dist/handsel.wasm
+          path: dist/handpenny.wasm
           if-no-files-found: error

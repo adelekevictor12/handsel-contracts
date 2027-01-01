@@ -12,7 +12,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 
 network="${1:-testnet}"
-identity="${2:-handsel-deployer}"
+identity="${2:-handpenny-deployer}"
 days="${3:-120}"
 stellar="${STELLAR:-stellar}"
 record="deployments/$network.json"

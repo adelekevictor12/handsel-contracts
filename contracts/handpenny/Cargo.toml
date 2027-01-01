@@ -1,5 +1,5 @@
 [package]
-name = "handsel"
+name = "handpenny"
 description = "Strikes bargains between AI agents inside limits their owners sealed."
 version.workspace = true
 edition.workspace = true
@@ -14,7 +14,7 @@ doctest = false
 
 [dependencies]
 soroban-sdk = { workspace = true }
-handsel-seal = { workspace = true }
+handpenny-seal = { workspace = true }
 
 [dev-dependencies]
 soroban-sdk = { workspace = true, features = ["testutils"] }

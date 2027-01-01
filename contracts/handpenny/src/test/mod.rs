@@ -15,9 +15,10 @@ use soroban_sdk::{
 };
 
 use crate::{
-    Handsel, HandselClient, Seals, Side, Slips, Table, Terms, DAY_STEPS, DEPOSIT_STEPS, PRICE_STEPS,
+    Handpenny, HandpennyClient, Seals, Side, Slips, Table, Terms, DAY_STEPS, DEPOSIT_STEPS,
+    PRICE_STEPS,
 };
-use handsel_seal::{seal, slip, Bound};
+use handpenny_seal::{seal, slip, Bound};
 
 /// One dollar in a seven-decimal token.
 pub const ONE: i128 = 10_000_000;
@@ -96,7 +97,7 @@ impl World {
         // Testnet's own numbers: new entries last 7 days and none can pass 180.
         env.ledger().set_min_persistent_entry_ttl(120_960);
         env.ledger().set_max_entry_ttl(3_110_400);
-        let id = env.register(Handsel, ());
+        let id = env.register(Handpenny, ());
         let issuer = Address::generate(&env);
         let token = env.register_stellar_asset_contract_v2(issuer).address();
         let party = |side, limits, seed| Party {
@@ -121,8 +122,8 @@ impl World {
         w
     }
 
-    pub fn c(&self) -> HandselClient<'_> {
-        HandselClient::new(&self.env, &self.id)
+    pub fn c(&self) -> HandpennyClient<'_> {
+        HandpennyClient::new(&self.env, &self.id)
     }
 
     pub fn money(&self) -> TokenClient<'_> {

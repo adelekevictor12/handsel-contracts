@@ -7,7 +7,7 @@ use super::*;
 
 const WASM: &str = concat!(
     env!("CARGO_MANIFEST_DIR"),
-    "/../../target/wasm32v1-none/release/handsel.wasm"
+    "/../../target/wasm32v1-none/release/handpenny.wasm"
 );
 /// Mainnet and testnet, read with `stellar network settings` on 2027-01-01.
 const TX_INSTRUCTIONS: i64 = 400_000_000;

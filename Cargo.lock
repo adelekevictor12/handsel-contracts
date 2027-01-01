@@ -859,16 +859,16 @@ dependencies = [
 ]
 
 [[package]]
-name = "handsel"
+name = "handpenny"
 version = "0.1.0"
 dependencies = [
- "handsel-seal",
+ "handpenny-seal",
  "proptest",
  "soroban-sdk",
 ]
 
 [[package]]
-name = "handsel-seal"
+name = "handpenny-seal"
 version = "0.1.0"
 dependencies = [
  "soroban-sdk",

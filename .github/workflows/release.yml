@@ -22,7 +22,7 @@ jobs:
         run: grep -q "They are the same." notes.md
       - uses: actions/attest-build-provenance@v4
         with:
-          subject-path: dist/handsel.wasm
+          subject-path: dist/handpenny.wasm
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
@@ -35,8 +35,8 @@ jobs:
             echo "Check where it came from with:"
             echo
             echo '```sh'
-            echo "gh attestation verify handsel.wasm --repo $GITHUB_REPOSITORY"
+            echo "gh attestation verify handpenny.wasm --repo $GITHUB_REPOSITORY"
             echo '```'
           } > body.md
-          gh release create "$GITHUB_REF_NAME" dist/handsel.wasm vectors/seal.json \
+          gh release create "$GITHUB_REF_NAME" dist/handpenny.wasm vectors/seal.json \
             --title "$GITHUB_REF_NAME" --notes-file body.md
