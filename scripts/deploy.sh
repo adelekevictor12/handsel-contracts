@@ -9,6 +9,9 @@
 # The contract has no constructor, no admin and no upgrade, so there is nothing
 # to configure afterwards. Deploying twice gives two separate contracts.
 #
+# After testnet was reset, the same deployer gets the same address back: the
+# record keeps the salt that the address was made from.
+#
 # Needs stellar-cli 30 or newer. Set STELLAR to use a copy that is not on PATH.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -18,6 +21,7 @@ identity="${2:-handsel-deployer}"
 stellar="${STELLAR:-stellar}"
 wasm="${3:-}"
 record="deployments/$network.json"
+field() { sed -n "s/.*\"$1\": \"\([^\"]*\)\".*/\1/p" "$record" 2>/dev/null || true; }
 
 if ! "$stellar" keys address "$identity" >/dev/null 2>&1; then
   [ "$network" = testnet ] || { echo "no identity called $identity"; exit 1; }
@@ -30,10 +34,21 @@ if [ -z "$wasm" ]; then
   wasm="target/wasm32v1-none/release/handsel.wasm"
 fi
 hash="$(sha256sum "$wasm" | cut -d' ' -f1)"
+
+salt="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
+before="$(field contract)"
+if [ "$(field deployer)" = "$deployer" ] &&
+  ! "$stellar" contract fetch --id "$before" --network "$network" >/dev/null 2>&1; then
+  echo "$before is gone from $network, so its address is free again"
+  salt="$(field salt)"
+  # A reset takes the deployer's test money too.
+  [ "$network" != testnet ] || "$stellar" keys fund "$identity" --network testnet >/dev/null 2>&1 || true
+fi
 echo "deploying $hash as $deployer"
 
 log="$(mktemp)"
-id="$("$stellar" contract deploy --wasm "$wasm" --source "$identity" --network "$network" 2>"$log")"
+id="$("$stellar" contract deploy --wasm "$wasm" --salt "$salt" \
+  --source "$identity" --network "$network" 2>"$log")" || { cat "$log"; exit 1; }
 tx="$(grep -oE '[0-9a-f]{64}' "$log" | grep -v "$hash" | tail -1)"
 rm -f "$log"
 
@@ -45,6 +60,7 @@ cat >"$record" <<JSON
   "wasmHash": "$hash",
   "deployTx": "$tx",
   "deployer": "$deployer",
+  "salt": "$salt",
   "commit": "$(git rev-parse HEAD)",
   "deployedAt": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
 }
