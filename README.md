@@ -3,17 +3,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/adelekevictor12/handpenny-contracts/actions/workflows/ci.yml"><img src="https://github.com/adelekevictor12/handpenny-contracts/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
-  <a href="https://github.com/adelekevictor12/handpenny-contracts/releases"><img src="https://img.shields.io/github/v/release/adelekevictor12/handpenny-contracts?color=1d2757" alt="release"></a>
+  <a href="https://github.com/handpenny/handpenny-contracts/actions/workflows/ci.yml"><img src="https://github.com/handpenny/handpenny-contracts/actions/workflows/ci.yml/badge.svg" alt="ci"></a>
+  <a href="https://github.com/handpenny/handpenny-contracts/releases"><img src="https://img.shields.io/github/v/release/handpenny/handpenny-contracts?color=1d2757" alt="release"></a>
   <a href="https://stellar.expert/explorer/testnet/contract/CDPEZJVZRKU2SGKL453BIHTTKALULHL6DYE4LV4DRZDR6QWJMOE7KL2X"><img src="https://img.shields.io/badge/Stellar-testnet-2f6fde" alt="Live on Stellar testnet"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0f7b5f" alt="MIT license"></a>
 </p>
 
 <p align="center">
-  <a href="https://adelekevictor12.github.io/handpenny-app/">Try it</a> ·
-  <a href="https://adelekevictor12.github.io/handpenny-app/docs/">Documentation</a> ·
+  <a href="https://handpenny.github.io/handpenny-app/">Try it</a> ·
+  <a href="https://handpenny.github.io/handpenny-app/docs/">Documentation</a> ·
   <a href="SPEC.md">Specification</a> ·
-  <a href="https://github.com/adelekevictor12/handpenny-contracts/issues">Open issues</a>
+  <a href="https://github.com/handpenny/handpenny-contracts/issues">Open issues</a>
 </p>
 
 # Handpenny contracts
@@ -107,7 +107,7 @@ Stellar resets testnet a few times a year, which deletes every contract on it. `
 You need [Rust](https://rustup.rs). The right version installs itself the first time.
 
 ```sh
-git clone https://github.com/adelekevictor12/handpenny-contracts
+git clone https://github.com/handpenny/handpenny-contracts
 cd handpenny-contracts
 cargo test --workspace
 ```
@@ -131,17 +131,17 @@ scripts/deploy.sh testnet my-name
 | | |
 |---|---|
 | **handpenny-contracts** | The Soroban contract. You are here |
-| [handpenny-agent](https://github.com/adelekevictor12/handpenny-agent) | The TypeScript SDK, and an agent that haggles |
-| [handpenny-app](https://github.com/adelekevictor12/handpenny-app) | The web app and the documentation |
+| [handpenny-agent](https://github.com/handpenny/handpenny-agent) | The TypeScript SDK, and an agent that haggles |
+| [handpenny-app](https://github.com/handpenny/handpenny-app) | The web app and the documentation |
 
 ## Contributing
 
-Issues are open to anyone and say what to change and how to tell it is done. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](https://github.com/adelekevictor12/handpenny-contracts/security/advisories/new).
+Issues are open to anyone and say what to change and how to tell it is done. Start with [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems [privately](https://github.com/handpenny/handpenny-contracts/security/advisories/new).
 
 | Maintainer | Role | Contact |
 |---|---|---|
-| [@adelekevictor12](https://github.com/adelekevictor12) | Contract, agent and app | [Discussions](https://github.com/adelekevictor12/handpenny-contracts/discussions), or an issue |
+| [@adelekevictor12](https://github.com/adelekevictor12) | Contract, agent and app | [Discussions](https://github.com/handpenny/handpenny-contracts/discussions), or an issue |
 
-<a href="https://github.com/adelekevictor12/handpenny-contracts/graphs/contributors"><img src="https://contrib.rocks/image?repo=adelekevictor12/handpenny-contracts" alt="Contributors"></a>
+<a href="https://github.com/handpenny/handpenny-contracts/graphs/contributors"><img src="https://contrib.rocks/image?repo=handpenny/handpenny-contracts" alt="Contributors"></a>
 
 MIT

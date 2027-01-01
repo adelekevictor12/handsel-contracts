@@ -4,7 +4,7 @@
 
 ## Reporting a problem
 
-Please do not open a public issue. Use [private reporting](https://github.com/adelekevictor12/handpenny-contracts/security/advisories/new) on GitHub, which only the maintainers can read. Say what an attacker could do, and how to repeat it. A failing test is ideal.
+Please do not open a public issue. Use [private reporting](https://github.com/handpenny/handpenny-contracts/security/advisories/new) on GitHub, which only the maintainers can read. Say what an attacker could do, and how to repeat it. A failing test is ideal.
 
 You will get an answer within three days. Once there is a fix, it is published with credit to you, unless you would rather not be named. There is no paid bounty.
 
@@ -33,7 +33,7 @@ Each of these has tests. `contracts/handpenny/src/test/striking.rs` tries every 
 The wasm is built on GitHub in a pinned container image. Releases carry a signed record of the commit and workflow that made them:
 
 ```sh
-gh attestation verify handpenny.wasm --repo adelekevictor12/handpenny-contracts
+gh attestation verify handpenny.wasm --repo handpenny/handpenny-contracts
 ```
 
 `scripts/build.sh` rebuilds the same bytes on your own machine, and `scripts/compare.sh` compares them with the address in `deployments/`.
