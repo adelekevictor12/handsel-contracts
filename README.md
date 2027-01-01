@@ -72,19 +72,19 @@ If the goods are wrong the buyer objects, and the two agree on a split or an arb
 
 | | Who signs | What it does | Fee on testnet |
 |---|---|---|---|
-| `open` | owner | Put sealed limits on-chain and name an agent | 0.021 XLM |
+| `open` | owner | Put sealed limits on-chain and name an agent | 0.020 XLM |
 | `revoke` | owner | Close a mandate and every offer made under it | 0.001 XLM |
-| `strike` | both agents | Check six slips, pay the deposit, hold the balance | 0.132 XLM |
+| `strike` | both agents | Check six slips, pay the deposit, hold the balance | 0.126 XLM |
 | `deliver` | seller | Say the goods arrived, and start the time to object | 0.009 XLM |
 | `accept` | buyer | Pay the balance | 0.001 XLM |
-| `object` | buyer | Stop the clock | 0.004 XLM |
+| `object` | buyer | Stop the clock | 0.003 XLM |
 | `claim` | nobody | Pay the balance once the time to object is over | 0.001 XLM |
 | `reclaim` | buyer | Take the balance back after a missed deadline | 0.001 XLM |
-| `settle` | both owners | Split the balance as agreed | 0.005 XLM |
+| `settle` | both owners | Split the balance as agreed | 0.004 XLM |
 | `arbitrate` | arbiter | Split the balance after an objection | 0.004 XLM |
 | `mandate`, `bargain`, `counts` | nobody | Read | Free |
 
-The fees for `open`, `strike`, `deliver` and `accept` are from [one bargain](https://stellar.expert/explorer/testnet/tx/176a0dba821d753f3bf8c3d16e0164e9535b7f4f73431f36d1e904ee03536624) on 1 January 2027. The others are medians from our tests on testnet that day. All of them include storage rent. A strike uses 81 million instructions, a fifth of what one transaction may use.
+The fees for `open`, `strike`, `deliver` and `accept` are from [one bargain](https://stellar.expert/explorer/testnet/tx/e2fa667faf1279ae643cb945c5b84c728d43d1040702075dab3f2546dee1f0be) on 1 January 2027. The others are medians from our tests on testnet that day. All of them include storage rent. A strike uses 81 million instructions, a fifth of what one transaction may use.
 
 There is no admin, no upgrade function, no pause and no fee to us.
 
