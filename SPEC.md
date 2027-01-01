@@ -76,7 +76,7 @@ Why this works:
 
 Each of the three values uses its own seed.
 
-**Cost.** Checking both prices always takes `price + (10000 - price) = 10000` hashes, whatever the price is. Deposit adds 100 and days adds 365.
+**Cost.** Checking both prices always takes `price + (10000 - price) = 10000` hashes, whatever the price is. Deposit adds 100 and days adds 365. A whole `strike` measures 80,958,005 instructions in the compiled contract, a fifth of the 400 million one transaction may use.
 
 ## 4. Types
 
@@ -216,7 +216,7 @@ strike  |   deliver            window over     |
 ## 7. Rules that must always hold
 
 1. Every struck bargain is inside both owners' sealed limits.
-2. For each token, the contract's balance equals the sum of `held` over bargains that are still open.
+2. For each token, the contract's balance equals the sum of `held` over all bargains. `held` drops to zero when a bargain closes.
 3. For each bargain, what the buyer paid equals what the seller got, plus what the buyer got back, plus what is still held.
 4. A closed bargain never moves money again.
 5. A mandate strikes at most one bargain.
