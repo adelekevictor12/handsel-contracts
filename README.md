@@ -73,18 +73,18 @@ If the goods are wrong the buyer objects, and the two agree on a split or an arb
 | | Who signs | What it does | Fee on testnet |
 |---|---|---|---|
 | `open` | owner | Put sealed limits on-chain and name an agent | 0.021 XLM |
-| `revoke` | owner | Close a mandate and every offer made under it | |
+| `revoke` | owner | Close a mandate and every offer made under it | 0.001 XLM |
 | `strike` | both agents | Check six slips, pay the deposit, hold the balance | 0.132 XLM |
 | `deliver` | seller | Say the goods arrived, and start the time to object | 0.009 XLM |
 | `accept` | buyer | Pay the balance | 0.001 XLM |
-| `object` | buyer | Stop the clock | |
-| `claim` | nobody | Pay the balance once the time to object is over | |
-| `reclaim` | buyer | Take the balance back after a missed deadline | |
-| `settle` | both owners | Split the balance as agreed | |
-| `arbitrate` | arbiter | Split the balance after an objection | |
-| `mandate`, `bargain`, `counts` | nobody | Read | |
+| `object` | buyer | Stop the clock | 0.004 XLM |
+| `claim` | nobody | Pay the balance once the time to object is over | 0.001 XLM |
+| `reclaim` | buyer | Take the balance back after a missed deadline | 0.001 XLM |
+| `settle` | both owners | Split the balance as agreed | 0.005 XLM |
+| `arbitrate` | arbiter | Split the balance after an objection | 0.004 XLM |
+| `mandate`, `bargain`, `counts` | nobody | Read | Free |
 
-Fees are from [one bargain](https://stellar.expert/explorer/testnet/tx/176a0dba821d753f3bf8c3d16e0164e9535b7f4f73431f36d1e904ee03536624) on 1 January 2027 and include storage rent. A strike uses 81 million instructions, a fifth of what one transaction may use.
+The fees for `open`, `strike`, `deliver` and `accept` are from [one bargain](https://stellar.expert/explorer/testnet/tx/176a0dba821d753f3bf8c3d16e0164e9535b7f4f73431f36d1e904ee03536624) on 1 January 2027. The others are medians from our tests on testnet that day. All of them include storage rent. A strike uses 81 million instructions, a fifth of what one transaction may use.
 
 There is no admin, no upgrade function, no pause and no fee to us.
 
@@ -97,6 +97,8 @@ There is no admin, no upgrade function, no pause and no fee to us.
 | Deployment | [`12a29962…4d7c33`](https://stellar.expert/explorer/testnet/tx/12a29962481810ea38b267570903d90e02a832ba1a1312b93d0b6cdc1d4d7c33) |
 
 The wasm was built on GitHub in a pinned container image. Every CI run rebuilds it and says whether the bytes match what is deployed, and each release carries a signed record of how it was made. [SECURITY.md](SECURITY.md) shows how to check both.
+
+Stellar resets testnet a few times a year, which deletes every contract on it. `scripts/deploy.sh` then brings this one back at the same address.
 
 **Not audited. Testnet money only.**
 
