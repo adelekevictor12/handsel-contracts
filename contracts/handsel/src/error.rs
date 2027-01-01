@@ -1,4 +1,4 @@
-//! Error codes. Append new ones; never renumber. See `SPEC.md` section 11.
+//! Error codes. Append new ones; never renumber. See `SPEC.md` section 12.
 
 use soroban_sdk::contracterror;
 

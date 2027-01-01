@@ -4,6 +4,7 @@ mod after;
 mod cost;
 mod money;
 mod opening;
+mod rent;
 mod signing;
 mod striking;
 
@@ -92,6 +93,9 @@ impl World {
         env.cost_estimate().budget().reset_unlimited();
         env.mock_all_auths();
         env.ledger().set_timestamp(T0);
+        // Testnet's own numbers: new entries last 7 days and none can pass 180.
+        env.ledger().set_min_persistent_entry_ttl(120_960);
+        env.ledger().set_max_entry_ttl(3_110_400);
         let id = env.register(Handsel, ());
         let issuer = Address::generate(&env);
         let token = env.register_stellar_asset_contract_v2(issuer).address();
