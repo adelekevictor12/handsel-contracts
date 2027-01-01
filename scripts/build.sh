@@ -9,7 +9,8 @@ cd "$(dirname "$0")/.."
 
 # stellar-cli 30.1.0 with Rust 1.100.1, for linux/amd64.
 image="docker.io/stellar/stellar-cli:30.1.0@sha256:e52b73bd1ddd4509663ce0ce9f962801361076af62e6a474dab2f271f49c6ca5"
-repo="${GITHUB_REPOSITORY:-adelekevictor12/handsel-contracts}"
+# Forks get the same bytes as we do, unless they name a repository of their own.
+repo="${SOURCE_REPO:-adelekevictor12/handsel-contracts}"
 toolchain="$(sed -n 's/^channel = "\(.*\)"/\1/p' rust-toolchain.toml)"
 
 # The image has a user of its own, which has to be able to write the result.

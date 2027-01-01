@@ -97,7 +97,7 @@ cargo test --workspace --locked -- --include-ignored
 | Variable | Used by | Meaning |
 |---|---|---|
 | `STELLAR` | `scripts/deploy.sh`, `scripts/keep-alive.sh` | Path to stellar-cli, if it is not on `PATH` |
-| `GITHUB_REPOSITORY` | `scripts/build.sh` | Repository recorded in the wasm. Set by GitHub Actions |
+| `SOURCE_REPO` | `scripts/build.sh` | Repository recorded in the wasm, as `owner/name`. Ours, unless you set it. Another one gives other bytes |
 
 There are no secrets in this repository. Deploying uses an identity in your own Stellar CLI configuration.
 
