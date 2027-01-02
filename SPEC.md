@@ -16,6 +16,8 @@ When a bargain is struck the deposit goes straight to the seller. In Sweden that
 
 There is no admin, no upgrade function and no fee. Nobody, including the authors, can move held money outside the rules below.
 
+Owners who do not know each other yet can meet on the board, a second contract that only reads this one. It has [its own specification](contracts/board/SPEC.md).
+
 ## 2. Words used here
 
 | Word | Meaning |
