@@ -1,6 +1,7 @@
 extern crate std;
 
 mod answering;
+mod cost;
 mod posting;
 mod rent;
 mod signing;
