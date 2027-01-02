@@ -2,6 +2,7 @@ extern crate std;
 
 mod answering;
 mod posting;
+mod rent;
 mod signing;
 
 use handpenny::{Handpenny, Seals, Side, Table};
