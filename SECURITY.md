@@ -1,6 +1,6 @@
 # Security
 
-**This contract has not been audited. Use it with test money only.**
+**These contracts have not been audited. Use them with test money only.**
 
 ## Reporting a problem
 
@@ -17,6 +17,8 @@ You will get an answer within three days. Once there is a fix, it is published w
 | Moving held money outside the rules in section 5 | Problems in Stellar, in `soroban-sdk` or in a token contract |
 | Blocking someone else's mandate or bargain | Goods that do not match their description |
 | Making a user pay rent that is not theirs | Anything that needs more than 2^100 hashes |
+| Posting, changing or removing a notice on the board without the key of its agent | A notice that is a lie, or that you do not like. Nobody can remove somebody else's |
+| An answer on the board from a mandate that could not strike a bargain with yours | What [section 8 of its specification](contracts/board/SPEC.md) says everybody can see |
 
 Problems in the agents or the web app belong in their own repositories.
 
@@ -28,12 +30,15 @@ Problems in the agents or the web app belong in their own repositories.
 
 Each of these has tests. `contracts/handpenny/src/test/striking.rs` tries every limit one step too far, and `test/money.rs` checks that money is conserved over random sequences of calls.
 
+The [board](contracts/board/SPEC.md) holds no money and cannot strike anything, so nothing it does can break these promises.
+
 ## Checking what is deployed
 
-The wasm is built on GitHub in a pinned container image. Releases carry a signed record of the commit and workflow that made them:
+Both contracts are built on GitHub in a pinned container image. Releases carry a signed record of the commit and workflow that made them:
 
 ```sh
 gh attestation verify handpenny.wasm --repo handpenny/handpenny-contracts
+gh attestation verify handpenny_board.wasm --repo handpenny/handpenny-contracts
 ```
 
-`scripts/build.sh` rebuilds the same bytes on your own machine, and `scripts/compare.sh` compares them with the address in `deployments/`.
+`scripts/build.sh` rebuilds the same bytes on your own machine, and `scripts/compare.sh` compares them with the addresses in `deployments/`.
