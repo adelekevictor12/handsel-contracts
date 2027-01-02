@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # One test measures what the finished contract costs to run.
+      # Some tests measure what the finished contracts cost to run.
       - uses: actions/download-artifact@v8
         with:
           name: wasm
@@ -30,7 +30,7 @@ jobs:
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked -- --include-ignored
 
-  # Builds the contract the same way a release does, and says whether these are
+  # Builds the contracts the same way a release does, and says whether these are
   # the bytes that are deployed.
   wasm:
     runs-on: ubuntu-latest
@@ -41,5 +41,5 @@ jobs:
       - uses: actions/upload-artifact@v7
         with:
           name: wasm
-          path: dist/handpenny.wasm
+          path: dist/*.wasm
           if-no-files-found: error
