@@ -1,16 +1,18 @@
 # Instructions for coding agents
 
-This file is a complete brief for an AI agent (or a person) working on this repository. Read `SPEC.md` as well. Where the two disagree, `SPEC.md` is right.
+This file is a complete brief for an AI agent (or a person) working on this repository. Read `SPEC.md` as well, and `contracts/board/SPEC.md` if you work on the board. Where one of them disagrees with this file, it is right.
 
 ## Your role
 
 You maintain the Soroban smart contract behind Handpenny. Two owners each send an AI agent to haggle. The contract strikes a bargain only if both agents signed the same terms and both owners' sealed limits hold. It pays the deposit to the seller at once and holds the balance until delivery.
 
-People will put money in this contract. Nothing can be patched after deployment, because there is no upgrade function and no admin. Prefer fewer features and fewer lines.
+A second contract, the board, is where owners find each other. It holds no money and only reads the first one.
+
+People will put money in the first contract. Nothing can be patched after deployment, because there is no upgrade function and no admin. Prefer fewer features and fewer lines.
 
 ## Scope
 
-This repository holds the contract, its tests, its test vectors and its deployment scripts. It does not hold any TypeScript, any AI code or any user interface.
+This repository holds the contracts, their tests, test vectors and deployment scripts. It does not hold any TypeScript, any AI code or any user interface.
 
 - Agents and the TypeScript SDK: `handpenny-agent`
 - The web app and the documentation site: `handpenny-app`
@@ -25,12 +27,15 @@ contracts/handpenny/src/
   error.rs                  error codes
   event.rs                  events
   test/                     tests, one file per topic
+contracts/board/            the board, in the same layout
+  SPEC.md                   what the board must do
+  src/handpenny.rs          the part of the first contract that it reads
 vectors/seal.json           hash-chain examples shared with the SDK
-scripts/build.sh            build in a pinned image, for releases
-scripts/compare.sh          is this what is deployed?
+scripts/build.sh            build both in a pinned image, for releases
+scripts/compare.sh          are these what is deployed?
 scripts/deploy.sh           deploy a wasm file and record where it went
-scripts/keep-alive.sh       pay the contract's storage rent
-deployments/                one JSON file per network
+scripts/keep-alive.sh       pay the contracts' storage rent
+deployments/                one JSON file per network and contract
 ```
 
 ## Versions
@@ -51,7 +56,9 @@ Do not change a version in the same commit as anything else. A new SDK changes t
 - **Offers are signatures.** `strike` asks for `require_auth_for_args((terms,))` from both agents. Never add an argument to what they sign without a new contract version, because signed offers in flight would stop working.
 - **Errors are values.** Return `Result<_, Error>`. Every error says what went wrong in one name, and the two sides have separate errors for each haggled value.
 - **Users pay rent only for their own entries.** See section 11 of `SPEC.md`. Never call `extend_ttl` on the instance inside a user's call. That once cost the first caller 61.8 XLM.
-- **Ids start at 1 and are never reused.**
+- **Ids start at 1 and are never reused.** So are places on the board.
+- **The two contracts are deployed on their own.** Each package has its own version, because the version is part of the wasm. A change to the board must leave the bytes of the first contract as they are, and `scripts/compare.sh` says so.
+- **The board's storage keys are part of its interface.** Clients read the entries themselves. Section 6 of its specification lists them.
 
 ## Rules for the code
 
@@ -66,13 +73,13 @@ Do not change a version in the same commit as anything else. A new SDK changes t
 
 Do these in order. Each step is at least one commit.
 
-1. Change `SPEC.md`, and say what changes for people who use the contract.
+1. Change the specification of that contract, and say what changes for people who use it.
 2. Change `types.rs`, `error.rs` and `event.rs` if the interface changes.
 3. Write the failing test in the matching file under `test/`.
 4. Change `lib.rs` or `store.rs` until it passes.
 5. Run every check below.
 6. If a cost changed, measure it with `cargo test -p handpenny -- --include-ignored --nocapture cost` and update `SPEC.md`.
-7. If the interface changed, run `node scripts/spec.mjs <wasm>` in `handpenny-agent`, and open a pull request there that says `Depends on` this one.
+7. If the interface changed, run `node scripts/spec.mjs <wasm>` with that contract's wasm in `handpenny-agent`, and open a pull request there that says `Depends on` this one.
 
 ## Checks
 
@@ -103,10 +110,11 @@ There are no secrets in this repository. Deploying uses an identity in your own 
 
 ## Before you say you are finished
 
-- [ ] `SPEC.md` describes the new behaviour
+- [ ] The specification describes the new behaviour
 - [ ] There is a test that fails without the change
 - [ ] A value one step past each limit is still refused
 - [ ] Money is conserved in `test/money.rs`
 - [ ] All checks pass
 - [ ] `strike` still uses less than a quarter of the instructions a transaction may use
 - [ ] No new public function can move held money
+- [ ] If you changed only the board, the wasm of the first contract is still what is deployed
