@@ -18,14 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # Some tests measure what the finished contracts cost to run.
+      # Installs the version pinned in rust-toolchain.toml.
+      - run: rustup show active-toolchain || rustup toolchain install
+      - uses: Swatinem/rust-cache@v2
+      # Some tests measure what the finished contracts cost to run. The
+      # cache empties target/ when Cargo.lock has changed, so this comes after it.
       - uses: actions/download-artifact@v8
         with:
           name: wasm
           path: target/wasm32v1-none/release
-      # Installs the version pinned in rust-toolchain.toml.
-      - run: rustup show active-toolchain || rustup toolchain install
-      - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets --locked -- -D warnings
       - run: cargo test --workspace --locked -- --include-ignored
