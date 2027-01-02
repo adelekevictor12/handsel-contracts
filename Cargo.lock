@@ -868,6 +868,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "handpenny-board"
+version = "0.1.0"
+dependencies = [
+ "handpenny",
+ "handpenny-seal",
+ "soroban-sdk",
+]
+
+[[package]]
 name = "handpenny-seal"
 version = "0.1.0"
 dependencies = [
