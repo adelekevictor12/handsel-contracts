@@ -1,13 +1,17 @@
 #!/usr/bin/env bash
-# Deploy the contract, record where it went and pay its rent.
+# Deploy a contract, record where it went and pay its rent.
 #
 #   scripts/deploy.sh [network] [identity] [wasm]
+#   CONTRACT=board scripts/deploy.sh [network] [identity] [wasm]
+#
+# The first deploys the contract that strikes bargains. The second deploys the
+# board, which reads the contract that the first one recorded.
 #
 # For a deployment that others should trust, pass a wasm from scripts/build.sh or
 # from the "wasm" artifact of a CI run. Without one, this builds its own.
 #
-# The contract has no constructor, no admin and no upgrade, so there is nothing
-# to configure afterwards. Deploying twice gives two separate contracts.
+# There is no admin and no upgrade, so there is nothing to configure afterwards.
+# Deploying twice gives two separate contracts.
 #
 # After testnet was reset, the same deployer gets the same address back: the
 # record keeps the salt that the address was made from.
@@ -20,8 +24,19 @@ network="${1:-testnet}"
 identity="${2:-handpenny-deployer}"
 stellar="${STELLAR:-stellar}"
 wasm="${3:-}"
-record="deployments/$network.json"
-field() { sed -n "s/.*\"$1\": \"\([^\"]*\)\".*/\1/p" "$record" 2>/dev/null || true; }
+main="deployments/$network.json"
+field() { sed -n "s/.*\"$1\": \"\([^\"]*\)\".*/\1/p" "$2" 2>/dev/null || true; }
+
+case "${CONTRACT:-handpenny}" in
+  handpenny) package=handpenny record="$main" arguments=() ;;
+  board)
+    package=handpenny-board record="deployments/$network-board.json"
+    reads="$(field contract "$main")"
+    [ -n "$reads" ] || { echo "deploy the contract first. The board reads it"; exit 1; }
+    arguments=(-- --handpenny "$reads")
+    ;;
+  *) echo "there is no contract called $CONTRACT"; exit 2 ;;
+esac
 
 if ! "$stellar" keys address "$identity" >/dev/null 2>&1; then
   [ "$network" = testnet ] || { echo "no identity called $identity"; exit 1; }
@@ -30,17 +45,17 @@ fi
 deployer="$("$stellar" keys address "$identity" 2>/dev/null)"
 
 if [ -z "$wasm" ]; then
-  "$stellar" contract build --locked >/dev/null 2>&1
-  wasm="target/wasm32v1-none/release/handpenny.wasm"
+  "$stellar" contract build --locked --package "$package" >/dev/null 2>&1
+  wasm="target/wasm32v1-none/release/${package//-/_}.wasm"
 fi
 hash="$(sha256sum "$wasm" | cut -d' ' -f1)"
 
 salt="$(od -An -N32 -tx1 /dev/urandom | tr -d ' \n')"
-before="$(field contract)"
-if [ "$(field deployer)" = "$deployer" ] &&
+before="$(field contract "$record")"
+if [ "$(field deployer "$record")" = "$deployer" ] &&
   ! "$stellar" contract fetch --id "$before" --network "$network" >/dev/null 2>&1; then
   echo "$before is gone from $network, so its address is free again"
-  salt="$(field salt)"
+  salt="$(field salt "$record")"
   # A reset takes the deployer's test money too.
   [ "$network" != testnet ] || "$stellar" keys fund "$identity" --network testnet >/dev/null 2>&1 || true
 fi
@@ -48,7 +63,7 @@ echo "deploying $hash as $deployer"
 
 log="$(mktemp)"
 id="$("$stellar" contract deploy --wasm "$wasm" --salt "$salt" \
-  --source "$identity" --network "$network" 2>"$log")" || { cat "$log"; exit 1; }
+  --source "$identity" --network "$network" ${arguments[@]+"${arguments[@]}"} 2>"$log")" || { cat "$log"; exit 1; }
 tx="$(grep -oE '[0-9a-f]{64}' "$log" | grep -v "$hash" | tail -1)"
 rm -f "$log"
 
